@@ -1,5 +1,37 @@
 # Changelog
 
+## [1.6.0a1](https://github.com/OpenVoiceOS/ovos-gui/tree/1.6.0a1) (2026-10-29)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-gui/compare/1.5.4a1...1.6.0a1)
+
+**Merged pull requests:**
+
+- feat: land GUI adapter/template rework \(session\_id-only\); fix B1-B9 \(supersedes \#100\) [\#112](https://github.com/OpenVoiceOS/ovos-gui/pull/112) ([JarbasAl](https://github.com/JarbasAl))
+
+## [1.5.4a1](https://github.com/OpenVoiceOS/ovos-gui/tree/1.5.4a1) (2026-10-22)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-gui/compare/1.5.3a1...1.5.4a1)
+
+**Merged pull requests:**
+
+- fix\(deps\): accept ovos-plugin-manager 3 [\#137](https://github.com/OpenVoiceOS/ovos-gui/pull/137) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.5.3a1](https://github.com/OpenVoiceOS/ovos-gui/tree/1.5.3a1) (2026-09-28)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-gui/compare/1.5.2a2...1.5.3a1)
+
+**Merged pull requests:**
+
+- fix\(gui\): build the system resource cache beside the served path and move it in [\#132](https://github.com/OpenVoiceOS/ovos-gui/pull/132) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.5.2a2](https://github.com/OpenVoiceOS/ovos-gui/tree/1.5.2a2) (2026-09-26)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-gui/compare/1.5.2a1...1.5.2a2)
+
+**Merged pull requests:**
+
+- Update codecov/codecov-action action to v7 [\#103](https://github.com/OpenVoiceOS/ovos-gui/pull/103) ([renovate[bot]](https://github.com/apps/renovate))
+
 ## [1.5.2a1](https://github.com/OpenVoiceOS/ovos-gui/tree/1.5.2a1) (2026-09-11)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-gui/compare/1.5.1a1...1.5.2a1)
