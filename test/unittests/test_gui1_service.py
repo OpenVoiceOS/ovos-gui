@@ -5,7 +5,7 @@ from unittest import TestCase, mock
 from ovos_bus_client.message import Message
 from ovos_utils.fakebus import FakeBus
 
-from ovos_gui.gui1 import STATUS_TOPICS, active_template
+from ovos_gui.gui1 import NOTIFICATION_TOPICS, STATUS_TOPICS, active_template
 from ovos_gui.namespace import NamespaceManager
 
 SKILL_A = "skill-a.test"
@@ -210,6 +210,16 @@ class TestStatusEvents(GUI1ServiceCase):
             self.bus.emit(Message(topic, {"t": topic}))
         forwarded = [c.args[0] for c in self.adapter.on_status_event.call_args_list]
         self.assertEqual(forwarded, list(STATUS_TOPICS))
+
+    def test_notifications_are_forwarded(self):
+        """§5.4: set and clear reach every adapter as status events, data unchanged."""
+        notice = {"id": "timer", "text": "Your eggs are done", "sender": "skill-timer.openvoiceos"}
+        self.bus.emit(Message("ovos.notification.set", notice))
+        self.bus.emit(Message("ovos.notification.clear", {"id": "timer"}))
+        forwarded = [c.args[:2] for c in self.adapter.on_status_event.call_args_list]
+        self.assertEqual(forwarded, [("ovos.notification.set", notice),
+                                     ("ovos.notification.clear", {"id": "timer"})])
+        self.assertEqual(NOTIFICATION_TOPICS, ("ovos.notification.set", "ovos.notification.clear"))
 
     def test_dinkum_stt_failure_topic_is_forwarded(self):
         self.bus.emit(Message("recognizer_loop:speech.recognition.unknown", {}))
