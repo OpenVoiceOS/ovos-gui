@@ -54,6 +54,13 @@ STATUS_TOPICS: Tuple[str, ...] = (
     "ovos.listener.awoken",
 )
 
+#: §5.4: notifications, shown outside the templates; every adapter gets them
+#: as status events.
+NOTIFICATION_TOPICS: Tuple[str, ...] = (
+    "ovos.notification.set",
+    "ovos.notification.clear",
+)
+
 #: §6.9.1: the service keeps the last message per topic and forwards it.
 AMBIENT_TOPICS: Tuple[str, ...] = (
     "gui.ambient.weather",
