@@ -5,7 +5,8 @@ from unittest import TestCase, mock
 from ovos_bus_client.message import Message
 from ovos_utils.fakebus import FakeBus
 
-from ovos_gui.gui1 import NOTIFICATION_TOPICS, STATUS_TOPICS, active_template
+from ovos_gui.gui1 import (FACE_CUE_TOPICS, NOTIFICATION_TOPICS, STATUS_TOPICS,
+                           active_template)
 from ovos_gui.namespace import NamespaceManager
 
 SKILL_A = "skill-a.test"
@@ -220,6 +221,13 @@ class TestStatusEvents(GUI1ServiceCase):
         self.assertEqual(forwarded, [("ovos.notification.set", notice),
                                      ("ovos.notification.clear", {"id": "timer"})])
         self.assertEqual(NOTIFICATION_TOPICS, ("ovos.notification.set", "ovos.notification.clear"))
+
+    def test_face_cues_are_forwarded(self):
+        """§5.5: a face cue reaches every adapter as a status event, data unchanged."""
+        cue = {"expression": ["proud", "happy"], "gaze": "up_left", "duration_ms": 1500}
+        self.bus.emit(Message("ovos.face.cue", cue))
+        self.adapter.on_status_event.assert_called_once_with("ovos.face.cue", cue, "default")
+        self.assertEqual(FACE_CUE_TOPICS, ("ovos.face.cue",))
 
     def test_dinkum_stt_failure_topic_is_forwarded(self):
         self.bus.emit(Message("recognizer_loop:speech.recognition.unknown", {}))

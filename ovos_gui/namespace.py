@@ -41,8 +41,8 @@ from ovos_utils.log import LOG
 
 from ovos_gui.page_focus import FOCUS_TOPIC, PageFocus
 from ovos_gui import page_dispatch
-from ovos_gui.gui1 import (AMBIENT_TOPICS, NOTIFICATION_TOPICS,
-                           STATUS_TOPICS, active_index, content_data,
+from ovos_gui.gui1 import (AMBIENT_TOPICS, FACE_CUE_TOPICS,
+                           NOTIFICATION_TOPICS, STATUS_TOPICS, active_index, content_data,
                            is_template_show, normalize_template,
                            persistence_of, producing_namespace,
                            report_mixed_page_names, report_unknown_templates)
@@ -310,7 +310,7 @@ class NamespaceManager:
 
     def _define_messages_to_forward(self):
         """Status events for adapters: the §5.3 table, the §5.4 notifications,
-        then legacy topics (MAY)."""
+        the §5.5 face cues, then legacy topics (MAY)."""
         legacy_topics = [
             "ovos.utterance.cancelled",
             "mycroft.skill.handler.start",
@@ -328,7 +328,8 @@ class NamespaceManager:
             "recognizer_loop:speech.recognition.unknown",
             *ENCLOSURE_TOPICS,
         ]
-        for msg in (*STATUS_TOPICS, *NOTIFICATION_TOPICS, *legacy_topics):
+        for msg in (*STATUS_TOPICS, *NOTIFICATION_TOPICS, *FACE_CUE_TOPICS,
+                    *legacy_topics):
             self.core_bus.on(msg, self.forward_to_gui)
         for msg in AMBIENT_TOPICS:
             self.core_bus.on(msg, self.handle_ambient)

@@ -61,6 +61,12 @@ NOTIFICATION_TOPICS: Tuple[str, ...] = (
     "ovos.notification.clear",
 )
 
+#: §5.5: face cues (expression, gesture, gaze) for the backends that draw a
+#: face; every adapter gets them as status events.
+FACE_CUE_TOPICS: Tuple[str, ...] = (
+    "ovos.face.cue",
+)
+
 #: §6.9.1: the service keeps the last message per topic and forwards it.
 AMBIENT_TOPICS: Tuple[str, ...] = (
     "gui.ambient.weather",
