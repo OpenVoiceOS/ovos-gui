@@ -23,7 +23,10 @@ dependencies = [
     "tornado~=6.0, >=6.0.3",
     # same range ovos-bus-client accepts; GUIService builds an ordered EventEmitter
     "pyee>=8.1.0,<14.0.0",
-    # >=2.5.0a1 carries OVOSGUIAdapterFactory (the opm.gui_adapter loader).
+    # OVOSGUIAdapterFactory (the opm.gui_adapter loader) is not yet in any
+    # published opm release; OpenVoiceOS/ovos-plugin-manager#377 adds it.
+    # Raise this floor to the first alpha that carries #377 once it is on
+    # PyPI (ovos-gui#145); until then CI installs opm from git.
     "ovos-plugin-manager>=2.5.0a1,<4.0.0",
 ]
 
