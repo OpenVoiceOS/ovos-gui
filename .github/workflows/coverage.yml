@@ -19,6 +19,7 @@ jobs:
         sudo apt-get update
         sudo apt install python3-dev libssl-dev
         pip install uv
+        uv venv
     - name: Install test dependencies
       run: |
         uv pip install -e '.[test]'

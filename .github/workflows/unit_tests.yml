@@ -15,6 +15,7 @@ on:
       - 'scripts/**'
   push:
     branches:
+      - dev
       - master
     paths-ignore:
       - 'ovos_gui/version.py'
