@@ -31,14 +31,30 @@ class TestInstalledOPMCarriesGUIAdapterFactory(unittest.TestCase):
         self.assertEqual(adapters, [])
 
     def test_create_all_skips_a_broken_adapter(self):
-        """One failing adapter is logged and skipped, never raised."""
+        """One failing adapter is skipped and the next adapter still loads."""
         from ovos_plugin_manager.gui import OVOSGUIAdapterFactory
+
+        bus = mock.MagicMock()
+        config = {"good": {"setting": 42}}
+        good_class = mock.MagicMock()
+        good_instance = good_class.return_value
+
+        def load_adapter(name):
+            if name == "broken":
+                raise RuntimeError("boom")
+            return good_class
+
         with mock.patch("ovos_plugin_manager.gui.find_gui_adapter_plugins",
-                        return_value={"broken": mock.MagicMock()}), \
+                        return_value={"broken": mock.MagicMock(),
+                                      "good": mock.MagicMock()}), \
                 mock.patch("ovos_plugin_manager.gui.load_gui_adapter_plugin",
-                           side_effect=RuntimeError("boom")):
-            adapters = OVOSGUIAdapterFactory.create_all(bus=None, config={})
-        self.assertEqual(adapters, [])
+                           side_effect=load_adapter) as load:
+            adapters = OVOSGUIAdapterFactory.create_all(bus=bus, config=config)
+
+        self.assertEqual(adapters, [good_instance])
+        good_class.assert_called_once_with(config["good"], bus=bus)
+        self.assertEqual(load.call_args_list,
+                         [mock.call("broken"), mock.call("good")])
 
 
 if __name__ == "__main__":
