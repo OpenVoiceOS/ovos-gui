@@ -1,10 +1,9 @@
 """Regression tests for ovos-gui#145.
 
-ovos-gui 1.6.0a1 imports ``OVOSGUIAdapterFactory`` from
-``ovos-plugin-manager`` at module level, but no published opm release
-carried that symbol, so alpha installs failed with an ImportError.
-These tests exercise the factory on the *installed* opm, so an opm floor
-that does not carry it fails here instead of on a user device.
+``ovos_gui.service`` imports ``OVOSGUIAdapterFactory`` from
+``ovos-plugin-manager`` at module level. These tests exercise the factory on
+the *installed* opm, so an opm floor that does not carry it fails here instead
+of on a user device.
 """
 import unittest
 from unittest import mock
