@@ -28,7 +28,7 @@ jobs:
         uv pip install -e .
     - name: Generate coverage report
       run: |
-        uv run pytest --cov=ovos_gui --cov-report xml test/unittests
+        uv run --no-sync pytest --cov=ovos_gui --cov-report xml test/unittests
     - name: Upload coverage to Codecov
       uses: codecov/codecov-action@v7
       with:
