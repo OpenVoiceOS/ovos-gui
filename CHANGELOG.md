@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.6.0a2](https://github.com/OpenVoiceOS/ovos-gui/tree/1.6.0a2) (2026-12-22)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-gui/compare/1.6.0a1...1.6.0a2)
+
+**Merged pull requests:**
+
+- feat: deliver the §5.4 notification topics to adapters as status events [\#146](https://github.com/OpenVoiceOS/ovos-gui/pull/146) ([andlo](https://github.com/andlo))
+
 ## [1.6.0a1](https://github.com/OpenVoiceOS/ovos-gui/tree/1.6.0a1) (2026-10-29)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-gui/compare/1.5.4a1...1.6.0a1)
