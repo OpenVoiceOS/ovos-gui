@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.6.2a1](https://github.com/OpenVoiceOS/ovos-gui/tree/1.6.2a1) (2026-12-22)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-gui/compare/1.6.1a1...1.6.2a1)
+
+**Merged pull requests:**
+
+- fix: drop the unused tornado dependency [\#156](https://github.com/OpenVoiceOS/ovos-gui/pull/156) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- ci: publish the alpha when a fork pull request is merged [\#155](https://github.com/OpenVoiceOS/ovos-gui/pull/155) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.6.1a1](https://github.com/OpenVoiceOS/ovos-gui/tree/1.6.1a1) (2026-12-22)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-gui/compare/1.6.0a3...1.6.1a1)
