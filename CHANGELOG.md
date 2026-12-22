@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.6.0a3](https://github.com/OpenVoiceOS/ovos-gui/tree/1.6.0a3) (2026-12-22)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-gui/compare/1.6.0a2...1.6.0a3)
+
+**Closed issues:**
+
+- CodeCov re-resolves dependencies before pytest [\#151](https://github.com/OpenVoiceOS/ovos-gui/issues/151)
+- dev pushes do not run the build and unit test workflows [\#149](https://github.com/OpenVoiceOS/ovos-gui/issues/149)
+
+**Merged pull requests:**
+
+- ci: run tests on dev pushes [\#150](https://github.com/OpenVoiceOS/ovos-gui/pull/150) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.6.0a2](https://github.com/OpenVoiceOS/ovos-gui/tree/1.6.0a2) (2026-12-22)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-gui/compare/1.6.0a1...1.6.0a2)
