@@ -9,7 +9,7 @@ description = "ovos-core gui service daemon"
 readme = "README.md"
 license = {text = "Apache-2.0"}
 authors = [{name = "JarbasAi", email = "jarbasai@mailfence.com"}]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 keywords = ["ovos", "gui"]
 classifiers = [
     "Development Status :: 4 - Beta",
@@ -20,7 +20,6 @@ dependencies = [
     "ovos_bus_client>=2.2.0a1,<3.0.0",
     "ovos-utils>=0.8.5,<1.0.0",
     "ovos-config>=0.0.12,<4.0.0",
-    "tornado~=6.0, >=6.0.3",
     # same range ovos-bus-client accepts; GUIService builds an ordered EventEmitter
     "pyee>=8.1.0,<14.0.0",
     # 3.3.0a1 is the first release with OVOSGUIAdapterFactory (the opm.gui_adapter loader)
