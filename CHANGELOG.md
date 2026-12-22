@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.6.1a1](https://github.com/OpenVoiceOS/ovos-gui/tree/1.6.1a1) (2026-12-22)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-gui/compare/1.6.0a3...1.6.1a1)
+
+**Closed issues:**
+
+- ovos-gui 1.6.0a1 imports OVOSGUIAdapterFactory, which no ovos-plugin-manager contains [\#145](https://github.com/OpenVoiceOS/ovos-gui/issues/145)
+
+**Merged pull requests:**
+
+- fix: require the ovos-plugin-manager release that has the GUI adapter factory [\#148](https://github.com/OpenVoiceOS/ovos-gui/pull/148) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.6.0a3](https://github.com/OpenVoiceOS/ovos-gui/tree/1.6.0a3) (2026-12-22)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-gui/compare/1.6.0a2...1.6.0a3)
