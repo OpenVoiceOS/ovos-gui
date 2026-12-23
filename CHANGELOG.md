@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.6.2a2](https://github.com/OpenVoiceOS/ovos-gui/tree/1.6.2a2) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-gui/compare/1.6.2a1...1.6.2a2)
+
+**Merged pull requests:**
+
+- ci: lint the workflows, and let a workflow change run the unit tests [\#133](https://github.com/OpenVoiceOS/ovos-gui/pull/133) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.6.2a1](https://github.com/OpenVoiceOS/ovos-gui/tree/1.6.2a1) (2026-12-22)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-gui/compare/1.6.1a1...1.6.2a1)
