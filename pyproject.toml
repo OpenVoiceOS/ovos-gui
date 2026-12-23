@@ -21,7 +21,7 @@ dependencies = [
     "ovos-utils>=0.8.5,<1.0.0",
     "ovos-config>=0.0.12,<4.0.0",
     # same range ovos-bus-client accepts; GUIService builds an ordered EventEmitter
-    "pyee>=8.1.0,<14.0.0",
+    "pyee>=16.1.2,<16.2.0",
     # 3.3.0a1 is the first release with OVOSGUIAdapterFactory (the opm.gui_adapter loader)
     "ovos-plugin-manager>=3.3.0a1,<4.0.0",
 ]
