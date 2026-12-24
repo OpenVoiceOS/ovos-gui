@@ -56,13 +56,10 @@ class GUIDebugger:
     def connect(self):
         LOG.debug("Announcing GUI")
         # Create the websocket for GUI communications
-        port = 18181
-        if port:
-            LOG.info("Connecting GUI on " + str(port))
-            self.gui_ws = get_websocket(host=self.mycroft_ip,
-                                        port=port, route="/gui")
-            self.gui_ws.on("open", self.on_open)
-            self.gui_ws.on("message", self.on_gui_message)
+        LOG.info(f"Connecting GUI on {self.port}")
+        self.gui_ws = get_websocket(host=self.mycroft_ip, port=self.port, route="/gui")
+        self.gui_ws.on("open", self.on_open)
+        self.gui_ws.on("message", self.on_gui_message)
 
     def on_open(self, message=None):
         LOG.debug("Gui connection open")

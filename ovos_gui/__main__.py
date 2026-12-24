@@ -5,20 +5,20 @@ from ovos_gui.service import GUIService
 
 
 def on_ready():
-    LOG.info("GUI websocket started!")
+    LOG.info("GUI service started")
 
 
 def on_stopping():
-    LOG.info('GUI websocket is shutting down...')
+    LOG.info('GUI service is shutting down')
 
 
 def on_error(e='Unknown'):
-    LOG.error(f'GUI websocket failed: {repr(e)}')
+    LOG.error(f'GUI service failed: {repr(e)}')
 
 
 def main(ready_hook=on_ready, error_hook=on_error, stopping_hook=on_stopping):
     init_service_logger("gui")
-    LOG.debug("GUI websocket created")
+    LOG.debug("Starting the GUI service")
     try:
         service = GUIService()
         service.run()
