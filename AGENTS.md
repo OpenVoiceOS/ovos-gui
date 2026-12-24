@@ -16,6 +16,7 @@
 | `ovos_gui/tui.py` | `ovos-gui-debug-tui`, a client of the mycroft-gui websocket |
 | `test/unittests/` | Unit tests |
 | `test/end2end/` | Tests with a real `NamespaceManager`, fake bus and adapters |
+| `protocol.md` | The mycroft-gui websocket protocol. An adapter serves it, not this service |
 | `docs/` | User and adapter pages, with `docs/check_examples.py` |
 
 ## Setup and tests
@@ -32,10 +33,10 @@ python3 docs/check_examples.py
 - `.github/workflows/unit_tests.yml` runs `test/unittests` on pull requests to `dev` and on pushes to `dev` and `master`.
 - `.github/workflows/build_tests.yml` builds the package, installs it with the `test` extra and runs `test/`.
 - `.github/workflows/coverage.yml` runs `test/unittests` on pushes to `dev`.
-- `.github/workflows/lint.yml` runs ruff through `OpenVoiceOS/gh-automations`, which pins the ruff version. Its result does not block a merge.
+- `.github/workflows/lint.yml` runs ruff and actionlint through `OpenVoiceOS/gh-automations`, which pins both versions. A ruff finding does not fail the job. An actionlint finding in a workflow file fails it.
 
 ## Rules
 
 - `test/unittests/test_workflow_ci.py` checks two workflow rules. `build_tests.yml` and `unit_tests.yml` run on pushes to `dev`. `coverage.yml` runs `uv venv` before `uv pip install`, and runs pytest with `uv run --no-sync`.
 - Release automation writes `ovos_gui/version.py` and `CHANGELOG.md`. Do not edit them.
-- `docs/check_examples.py` compares the topics, template names, aliases, hooks and commands in the pages with the source. No workflow runs it, so run it when you change these in the code.
+- `docs/check_examples.py` compares the topics, template names, aliases, hooks, commands, configuration key, status checks and debug client address in the pages with the source. No workflow runs it, so run it when you change these in the code.

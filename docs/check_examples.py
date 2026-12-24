@@ -67,6 +67,43 @@ project = tomllib.loads(page("pyproject.toml"))["project"]
 running = page("docs/running.md")
 check("console commands", first_cells(section(running, "## Commands")), project["scripts"])
 
+# status checks, adapter configuration key, installer name
+service = tree("service.py")
+
+
+def calls(module, name):
+    return [n for n in ast.walk(module)
+            if isinstance(n, ast.Call) and getattr(n.func, "id", None) == name]
+
+
+status_name = calls(service, "ProcessStatus")[0].args[0].value
+requests = [f"mycroft.{status_name}.is_alive", f"mycroft.{status_name}.is_ready"]
+requests += [t for t in strings(namespace) if t == "gui.status.request"]
+status_rows = re.findall(r"^\| `([^`]+)` \| `([^`]+)` \|", section(running, "## Status checks"), re.M)
+check("status checks", [f"{send}>{reply}" for send, reply in status_rows],
+      [f"{t}>{t}.response" for t in requests])
+
+adapter_config = assigned(next(n for n in ast.walk(service)
+                               if isinstance(n, ast.FunctionDef) and n.name == "_load_adapter_plugins"),
+                          "adapter_config")
+adapter_key = ".".join(reversed(strings(adapter_config)))
+check("adapter config key",
+      [k.rsplit(".", 1)[0] for k in first_cells(section(running, "## Configuration")) if not k.startswith("skills.")],
+      [adapter_key])
+
+installer = {k.arg: k.value.value for k in calls(service, "ServiceInstaller")[0].keywords if k.arg == "service_name"}
+check("installer service name", re.findall(r'"service_name": "([^"]+)"', running), installer.values())
+
+# debug client address
+tui = tree("tui.py")
+init = next(n for n in ast.walk(tui) if isinstance(n, ast.FunctionDef) and n.name == "__init__")
+defaults_by_name = dict(zip([a.arg for a in init.args.args[-len(init.args.defaults):]],
+                            [d.value for d in init.args.defaults]))
+route = next(k.value.value for n in calls(tui, "get_websocket") for k in n.keywords if k.arg == "route")
+check("debug client address",
+      re.findall(r"host `([^`]+)`, port `(\d+)`, route `([^`]+)`", running),
+      [(defaults_by_name["host"], str(defaults_by_name["port"]), route)])
+
 # topics that the service subscribes to by name, and topics that it sends
 read, sent = [], []
 for node in ast.walk(namespace):

@@ -59,15 +59,18 @@ The service reads no other key of the `gui` section, and it does not read `gui_w
 
 A container can run the service in its own Python environment. The package installer of [ovos-utils](https://github.com/OpenVoiceOS/ovos-utils) lets you change that environment with a bus message.
 
-- Send `ovos.pip.install` or `ovos.pip.uninstall` with `{"packages": ["<name>"]}`.
-- `ovos.pip.install.ovos_gui` and `ovos.pip.uninstall.ovos_gui` address this service only.
+- Send `ovos.pip.install` or `ovos.pip.uninstall` with `{"packages": ["<name>"], "service_name": "ovos_gui"}`.
 - The reply is `ovos.pip.install.complete` or `ovos.pip.install.failed`. Removal has the same pair with `uninstall`.
+
+Without `service_name`, the installer of every OVOS service on the bus acts on the request. An installer from `ovos-utils` before 0.15.0a1, or from `ovos-core` before 3.4.4a1, does not read `service_name`. It acts on the request too.
+
+The topics `ovos.pip.install.ovos_gui` and `ovos.pip.uninstall.ovos_gui` also address this service only. From `ovos-utils` 0.15.0a1 they are deprecated, and the service logs a warning.
 
 The service refuses each request unless `skills.installer.allow_pip` is true. Restart the service after you install an adapter, because it loads adapters only at start.
 
 ## Debug client
 
-`ovos-gui-debug-tui` is a client of the mycroft-gui websocket protocol. It connects to host `0.0.0.0`, port `18181`, route `/gui`. It prints the active skill, the page and the session data.
+`ovos-gui-debug-tui` is a client of the [mycroft-gui websocket protocol](../protocol.md). It connects to host `0.0.0.0`, port `18181`, route `/gui`. It prints the active skill, the page and the session data.
 
 The service does not serve this websocket. An adapter that serves the protocol must run for the command to show data.
 

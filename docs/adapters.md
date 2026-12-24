@@ -76,8 +76,8 @@ The `dispatch_template` of the base class does not accept them. To get the value
 
 ## Rules
 
-- The service calls the hooks one after the other. Do not wait in a hook for a user, a network or a disk.
-- A hook can run on the thread that reads the MessageBus or on a timer thread.
+- For one message or one timer, the service calls the hooks one after the other. Do not wait in a hook for a user, a network or a disk.
+- A hook can run on the thread that reads the MessageBus or on a timer thread. Two hooks of one adapter can run at the same time, so protect their shared state with a lock.
 - The service logs an exception from a hook and continues with the next adapter. `any_client_connected` is different: an exception there stops the status reply.
 - The service routes by `session_id`. Draw a page only on the clients of that session.
 - Keep a copy of the data that a late client needs. The `NamespaceManager` of the service has query methods, but an adapter gets no reference to it.
