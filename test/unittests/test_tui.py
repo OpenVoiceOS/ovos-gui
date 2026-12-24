@@ -128,6 +128,12 @@ class TestGuiDebuggerConnect(unittest.TestCase):
             mock_ws.on.assert_any_call("open", debugger.on_open)
             mock_ws.on.assert_any_call("message", debugger.on_gui_message)
 
+    def test_connect_uses_the_port_of_the_debugger(self):
+        from ovos_gui.tui import GUIDebugger
+        with mock.patch('ovos_gui.tui.get_websocket') as mock_get_ws:
+            GUIDebugger(host="127.0.0.1", port=9999).connect()
+        mock_get_ws.assert_called_once_with(host="127.0.0.1", port=9999, route="/gui")
+
 
 class TestGuiDebuggerMessageHandling(unittest.TestCase):
     """Test GUIDebugger message handling."""
