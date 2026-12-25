@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.6.2a3](https://github.com/OpenVoiceOS/ovos-gui/tree/1.6.2a3) (2026-12-25)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-gui/compare/1.6.2a2...1.6.2a3)
+
+**Closed issues:**
+
+- SYSTEM\_Status of ovos-bus-client reaches adapters without the success key [\#161](https://github.com/OpenVoiceOS/ovos-gui/issues/161)
+- 1.6.x alphas leave a Mark 2 without a screen: no published package serves port 18181 [\#160](https://github.com/OpenVoiceOS/ovos-gui/issues/160)
+- show\_input\_box of ovos-bus-client reaches no adapter: SYSTEM\_InputBox has no alias [\#159](https://github.com/OpenVoiceOS/ovos-gui/issues/159)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#163](https://github.com/OpenVoiceOS/ovos-gui/pull/163) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.6.2a2](https://github.com/OpenVoiceOS/ovos-gui/tree/1.6.2a2) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-gui/compare/1.6.2a1...1.6.2a2)
