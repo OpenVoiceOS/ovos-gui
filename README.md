@@ -1,71 +1,79 @@
-# OVOS GUI MessageBus
+# ovos-gui
+<!-- agent-hint
+covers: what the service does, install, start, one bus example, links into docs/
+source: pyproject.toml, ovos_gui/__main__.py, ovos_gui/service.py, ovos_gui/namespace.py
+generated: no
+verify: python3 docs/check_examples.py
+see: docs/index.md
+-->
 
-`ovos-gui` is the GUI messagebus service for ovos-core. It manages GUI state and implements the [GUI protocol](./protocol.md).
+This [OpenVoiceOS](https://github.com/OpenVoiceOS) service keeps the display state of an assistant. A skill or an application says what to show. The service keeps one stack of namespaces for each session. A namespace holds the pages and the data of one skill or application. The service gives each request to the installed GUI adapter plugins. The service draws nothing and runs no display server.
 
-GUI clients (the applications that draw the GUI) connect to this service over a websocket.
+## Install
 
-## Configuration
-
-Configure the service under `mycroft.conf`.
-
-```javascript
-{
-  "gui": {
-    // Override: SYSTEM (set by specific enclosures)
-    // Uncomment or add "idle_display_skill" to set the initial homescreen
-    // "idle_display_skill": "skill-ovos-homescreen.openvoiceos",
-
-    // Extensions are plugins that add GUI platform support for specific devices.
-    // For example, set extension to "ovos-gui-plugin-shell-companion" if you use ovos-shell.
-    "extension": "generic",
-
-    // The default generic extension can provide homescreen functionality if enabled.
-    "generic": {
-        "homescreen_supported": false
-    },
-
-    // Optionally set a default QT version for connected clients that do not report one.
-    // NOTE: currently only QT5 clients exist
-    "default_qt_version": 5
-  },
-
-  // The GUI messagebus websocket. One port is created per connected GUI.
-  "gui_websocket": {
-    "host": "0.0.0.0",
-    "base_port": 18181,
-    "route": "/gui",
-    "ssl": false
-  }
-}
+```bash
+uv pip install --prerelease=allow ovos-gui
 ```
 
-## Plugins
+Only prereleases of `ovos-gui` load GUI adapter plugins. The newest stable release has its own websocket server, and these pages do not describe it.
 
-Plugins add platform-specific GUI functionality, such as showing a homescreen or closing a window.
+A screen needs an adapter plugin, and this package contains none. The Qt adapter, [ovos-legacy-mycroft-gui-plugin](https://github.com/OpenVoiceOS/ovos-legacy-mycroft-gui-plugin), has no release on PyPI. For this reason, do not install the `gui` extra, which names that package. Without an adapter the service runs and shows nothing.
 
-You usually do not need any of these plugins unless a GUI client application tells you to install one.
+## Start
 
-- [OpenVoiceOS/ovos-gui-plugin-shell-companion](https://github.com/OpenVoiceOS/ovos-gui-plugin-shell-companion)
-- [OpenVoiceOS/ovos-gui-plugin-mobile](https://github.com/OpenVoiceOS/ovos-gui-plugin-mobile)
-- [OpenVoiceOS/ovos-gui-plugin-plasmoid](https://github.com/OpenVoiceOS/ovos-gui-plugin-plasmoid)
-- [OpenVoiceOS/ovos-gui-plugin-bigscreen](https://github.com/OpenVoiceOS/ovos-gui-plugin-bigscreen)
+The service needs a running OVOS MessageBus.
+
+```bash
+ovos-gui-service
+```
+
+The command takes no options. Without an adapter, the log holds this text:
+
+```text
+No GUI adapters installed; running headless.
+```
+
+The log holds `GUI Service Ready` when the service accepts requests.
+
+## Example
+
+This program sets the data of a text page and shows the page for 10 seconds.
+
+```python
+from ovos_bus_client import Message, MessageBusClient
+
+bus = MessageBusClient()
+bus.run_in_thread()
+bus.connected_event.wait()
+
+context = {"skill_id": "my-app.example"}
+bus.emit(Message("gui.value.set", {"title": "Greeting", "text": "Hello"}, context))
+bus.emit(Message("gui.page.show", {"page_names": ["SYSTEM_text"], "persist": 10}, context))
+bus.close()
+```
+
+The log of the service then holds this text:
+
+```text
+Namespace 'my-app.example' persistent=False duration=10s
+```
+
+## Documentation
+
+| Page | What you get there |
+| :--- | :--- |
+| [Run the service](docs/running.md) | Configuration keys, status checks and the debug client |
+| [Display state](docs/display-state.md) | Namespaces, sessions, templates and persistence |
+| [Bus messages](docs/bus-messages.md) | Each message that the service reads and sends |
+| [Write an adapter](docs/adapters.md) | The hooks that the service calls, with an example plugin |
+| [OVOS technical manual: GUI service](https://openvoiceos.github.io/beta-technical-manual/gui-service/) | The service in OpenVoiceOS, in the stable release and in the prereleases |
 
 ## Related projects
 
-- [OpenVoiceOS/ovos-core](https://github.com/OpenVoiceOS/ovos-core) — the assistant runtime that this service runs alongside.
-- [OpenVoiceOS/ovos-gui-api-client](https://github.com/OpenVoiceOS/ovos-gui-api-client) — a Python client library for this service.
-- [OpenVoiceOS/ovos-shell](https://github.com/OpenVoiceOS/ovos-shell) — a reference GUI client that connects to this service.
-
-## Limitations
-
-Skills and other OVOS components populate GUI resource files under the local OVOS cache directory. GUI client applications must be able to reach these files.
-
-This means a GUI client must run on the same machine as `ovos-gui`, or implement its own access to the resource files. Resolving page names to URIs is the responsibility of the client application.
-
-> TODO: a new repository will host the removed GUI file server, to serve resource files from the cache directory to client apps.
-
-In a container setup, mount a shared volume between `ovos-gui`, the skills service, and the GUI client apps.
+- [ovos-plugin-manager](https://github.com/OpenVoiceOS/ovos-plugin-manager) holds the adapter base class and the adapter loader.
+- [ovos-gui-api-client](https://github.com/OpenVoiceOS/ovos-gui-api-client) is a Python library that sends display requests to this service.
+- [OVOS-GUI-1](https://github.com/OpenVoiceOS/architecture/blob/dev/gui-1.md) is the specification of the display subsystem.
 
 ## License
 
-This project is licensed under the [Apache License 2.0](./LICENSE.md).
+This project uses the [Apache License 2.0](LICENSE.md).
