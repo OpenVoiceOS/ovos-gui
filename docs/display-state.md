@@ -64,9 +64,9 @@ The `GUIInterface` of `ovos-bus-client` sends some older names. The service chan
 | `persist` | The namespace stays |
 | :--- | :--- |
 | `true` | Until a request removes it |
-| A number | That number of seconds |
+| A number | That number of seconds, rounded to a whole number |
 | `false`, `null` or absent | 30 seconds |
-| A negative number | 30 seconds, and the service logs an error |
+| A number that is negative after the rounding | 30 seconds, and the service logs an error |
 
 Each show request of a namespace starts its time again. A touch (`gui.page_interaction`) and a page request (`gui.page.focus`) start it again too.
 

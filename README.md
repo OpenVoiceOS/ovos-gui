@@ -7,7 +7,7 @@ verify: python3 docs/check_examples.py
 see: docs/index.md
 -->
 
-This [OpenVoiceOS](https://github.com/OpenVoiceOS) service keeps the display state of an assistant. A skill or an application says what to show. The service keeps one stack of pages for each session and gives each request to the installed GUI adapter plugins. The service draws nothing and runs no display server.
+This [OpenVoiceOS](https://github.com/OpenVoiceOS) service keeps the display state of an assistant. A skill or an application says what to show. The service keeps one stack of namespaces for each session. A namespace holds the pages and the data of one skill or application. The service gives each request to the installed GUI adapter plugins. The service draws nothing and runs no display server.
 
 ## Install
 
