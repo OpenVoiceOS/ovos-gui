@@ -45,7 +45,7 @@ The service creates all adapters before it handles requests. Keep `__init__` sho
 
 ## Hooks
 
-The service calls each hook on each adapter. It skips a hook that the adapter does not have.
+The service calls each hook on each adapter. It skips a hook that the adapter does not have. For `any_client_connected`, it stops at the first adapter that returns true.
 
 | Hook | Called when |
 | :--- | :--- |
