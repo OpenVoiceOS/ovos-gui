@@ -1,64 +1,79 @@
-# OVOS GUI MessageBus
+# ovos-gui
+<!-- agent-hint
+covers: what the service does, install, start, one bus example, links into docs/
+source: pyproject.toml, ovos_gui/__main__.py, ovos_gui/service.py, ovos_gui/namespace.py
+generated: no
+verify: python3 docs/check_examples.py
+see: docs/index.md
+-->
 
-GUI messagebus service, manages GUI state and implements the [gui protocol](./protocol.md)
+This [OpenVoiceOS](https://github.com/OpenVoiceOS) service keeps the display state of an assistant. A skill or an application says what to show. The service keeps one stack of namespaces for each session. A namespace holds the pages and the data of one skill or application. The service gives each request to the installed GUI adapter plugins. The service draws nothing and runs no display server.
 
-GUI clients (the application that actually draws the GUI) connect to this service
+## Install
 
-
-# Configuration
-
-under mycroft.conf
-
-```javascript
-{
-  "gui": {
-    // Override: SYSTEM (set by specific enclosures)
-    // Uncomment or add "idle_display_skill" to set initial homescreen
-    // "idle_display_skill": "skill-ovos-homescreen.openvoiceos",
-
-    // Extensions are plugins that provide additional GUI platform support for specific devices
-    // eg, if using ovos-shell you should set extension to "ovos-gui-plugin-shell-companion"
-    "extension": "generic",
-
-    // Default generic extension can provide homescreen functionality if enabled
-    "generic": {
-        "homescreen_supported": false
-    },
-    
-    // Optionally specify a default qt version for connected clients that don't report it
-    // NOTE: currently only QT5 clients exist
-    "default_qt_version": 5
-  },
-  
-  // The GUI messagebus websocket.  Once port is created per connected GUI
-  "gui_websocket": {
-    "host": "0.0.0.0",
-    "base_port": 18181,
-    "route": "/gui",
-    "ssl": false
-  }
-}
+```bash
+uv pip install --prerelease=allow ovos-gui
 ```
 
-# Plugins
+Only prereleases of `ovos-gui` load GUI adapter plugins. The newest stable release has its own websocket server, and these pages do not describe it.
 
-plugins provide platform specific GUI functionality, such as determining when to show a homescreen or close a window
+A screen needs an adapter plugin, and this package contains none. The Qt adapter, [ovos-legacy-mycroft-gui-plugin](https://github.com/OpenVoiceOS/ovos-legacy-mycroft-gui-plugin), has no release on PyPI. For this reason, do not install the `gui` extra, which names that package. Without an adapter the service runs and shows nothing.
 
-you should usually not need any of these unless instructed to install it from a GUI client application
+## Start
 
-- https://github.com/OpenVoiceOS/ovos-gui-plugin-shell-companion
-- https://github.com/OpenVoiceOS/ovos-gui-plugin-mobile
-- https://github.com/OpenVoiceOS/ovos-gui-plugin-plasmoid
-- https://github.com/OpenVoiceOS/ovos-gui-plugin-bigscreen
+The service needs a running OVOS MessageBus.
 
+```bash
+ovos-gui-service
+```
 
-# Limitations
+The command takes no options. Without an adapter, the log holds this text:
 
-gui resources files are populated under `~/.cache/mycrot/ovos-gui` by skills and other OVOS components and are expectd to be accessible by GUI client applications
+```text
+No GUI adapters installed; running headless.
+```
 
-This means GUI clients are expected to be running under the same machine or implement their own access to the resource files (resolving page names to uris is the client app responsibility)
+The log holds `GUI Service Ready` when the service accepts requests.
 
-> TODO: new repository with the removed GUI file server, serve files from `~/.cache/mycrot/ovos-gui` to be handled by client apps
+## Example
 
-In case of containers a shared volume should be mounted between ovos-gui, skills and gui client apps
+This program sets the data of a text page and shows the page for 10 seconds.
 
+```python
+from ovos_bus_client import Message, MessageBusClient
+
+bus = MessageBusClient()
+bus.run_in_thread()
+bus.connected_event.wait()
+
+context = {"skill_id": "my-app.example"}
+bus.emit(Message("gui.value.set", {"title": "Greeting", "text": "Hello"}, context))
+bus.emit(Message("gui.page.show", {"page_names": ["SYSTEM_text"], "persist": 10}, context))
+bus.close()
+```
+
+The log of the service then holds this text:
+
+```text
+Namespace 'my-app.example' persistent=False duration=10s
+```
+
+## Documentation
+
+| Page | What you get there |
+| :--- | :--- |
+| [Run the service](docs/running.md) | Configuration keys, status checks and the debug client |
+| [Display state](docs/display-state.md) | Namespaces, sessions, templates and persistence |
+| [Bus messages](docs/bus-messages.md) | Each message that the service reads and sends |
+| [Write an adapter](docs/adapters.md) | The hooks that the service calls, with an example plugin |
+| [OVOS technical manual: GUI service](https://openvoiceos.github.io/beta-technical-manual/gui-service/) | The service in OpenVoiceOS, in the stable release and in the prereleases |
+
+## Related projects
+
+- [ovos-plugin-manager](https://github.com/OpenVoiceOS/ovos-plugin-manager) holds the adapter base class and the adapter loader.
+- [ovos-gui-api-client](https://github.com/OpenVoiceOS/ovos-gui-api-client) is a Python library that sends display requests to this service.
+- [OVOS-GUI-1](https://github.com/OpenVoiceOS/architecture/blob/dev/gui-1.md) is the specification of the display subsystem.
+
+## License
+
+This project uses the [Apache License 2.0](LICENSE.md).
