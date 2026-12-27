@@ -35,6 +35,18 @@ class TestMainCallbacks(unittest.TestCase):
             mock_log.error.assert_called_once()
 
 
+    def test_no_callback_names_a_websocket(self):
+        """The service runs no WebSocket server: the adapters do."""
+        from ovos_gui.__main__ import on_error, on_ready, on_stopping
+        with mock.patch('ovos_gui.__main__.LOG') as mock_log:
+            on_ready()
+            on_stopping()
+            on_error("boom")
+        lines = [c.args[0] for c in mock_log.info.mock_calls + mock_log.error.mock_calls]
+        self.assertEqual(lines, ["GUI service started", "GUI service is shutting down",
+                                 "GUI service failed: 'boom'"])
+
+
 class TestMain(unittest.TestCase):
     """Test __main__ main() function."""
 
